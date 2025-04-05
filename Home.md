@@ -1,0 +1,30 @@
+This is a test for m5stack Core Basic v2.7 with LAN w5500 poe and rs485 to be able to have an ethernet connection to the econet project. In order to use ethernet, wifi component needs to be deleted. Also standard tx/rx pins need to be separate (because these are used by the ethernet) and the uart tx/rx pins need to be mapped. 
+
+Using the following yaml configuration for these two devices should work:
+
+`packages:
+  esphome-econet.esphome-econet: github://esphome-econet/esphome-econet/build-yaml/econet-hpwh-esp32s3.yaml@main
+esphome:
+  name: hot-water-tank-1
+  friendly_name: Hot Water Tank 1
+  name_add_mac_suffix: false
+esp32:
+  board: m5stack-grey
+  variant: ESP32
+  framework: 
+    type: esp-idf      
+substitutions:
+  tx_pin: GPIO17
+  rx_pin: GPIO16
+  bustx_pin: GPIO15
+  busrx_pin: GPIO5
+ethernet:
+  type: w5500
+  clk_pin: GPIO18
+  mosi_pin: GPIO23
+  miso_pin: GPIO19
+  cs_pin: GPIO26
+  interrupt_pin: GPIO34
+  reset_pin: GPIO13
+  clock_speed: 30Mhz
+`
